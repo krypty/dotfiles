@@ -844,28 +844,28 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
-    'pyrefly',
-    'lua-language-server',
-    'ruff',
-    'stylua', -- Used to format Lua code
-    'bash-language-server',
     'ansible-language-server',
     'ansible-lint',
+    'bash-language-server',
+    'biome',
     'checkmake',
     'clang-format',
     'clangd',
     'cmake-language-server',
     'docformatter',
     'docker-language-server',
+    'lua-language-server',
+    'mbake',
+    'pyrefly',
     'robotframework-lsp',
+    'ruff',
     'shellcheck',
     'shfmt',
-    'yamllint',
-    'biome',
+    'stylua', -- Used to format Lua code
     'systemd-lsp',
-    'mbake',
     'tombi',
     'typos-lsp',
+    'yamllint',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -1148,6 +1148,24 @@ do
   }
 
   -- ============================================================================
+  -- markdown-preview.nvim
+  -- ============================================================================
+
+  vim.api.nvim_create_autocmd('PackChanged', {
+    callback = function(ev)
+      local data = ev.data
+      if data.spec.name == 'markdown-preview.nvim' and data.kind ~= 'delete' then
+        local cmd = vim.fn.has 'win32' == 1 and { 'cmd.exe', '/c', 'install.cmd' } or { './install.sh' }
+        vim.system(cmd, { cwd = data.path .. '/app' }):wait()
+      end
+    end,
+  })
+
+  vim.pack.add { 'https://github.com/sammaji/markdown-preview.nvim' }
+
+  require('markdown-preview').setup {}
+
+  -- ============================================================================
   -- bufferline.nvim
   -- ============================================================================
 
@@ -1328,8 +1346,6 @@ do
   vim.keymap.set('n', '<leader>mP', '<Plug>(md-render-preview)', { desc = 'Markdown preview (toggle)' })
 
   vim.keymap.set('n', '<leader>mt', '<Plug>(md-render-preview-tab)', { desc = 'Markdown preview in tab (toggle)' })
-
-  vim.keymap.set('n', '<leader>md', '<Plug>(md-render-demo)', { desc = 'Markdown render demo' })
 
   -- ============================================================================
   -- gitsigns.nvim
