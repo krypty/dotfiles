@@ -92,7 +92,7 @@ do
   -- vim.opt.guifont = "todo"  -- the font used in graphical neovim apps
   vim.opt.showmatch = true -- highlight matching [{()}]
   vim.opt.hidden = true -- allow switching unsaved files in buffers
-  vim.opt.colorcolumn = { 80, 100 }
+  vim.opt.colorcolumn = "80,100"
   vim.opt.background = 'light'
 
   vim.g.autoformat = false
