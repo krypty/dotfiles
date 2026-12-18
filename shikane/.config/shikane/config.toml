@@ -34,20 +34,6 @@ search = ["m=0x403D", "s=", "v=Lenovo Group Limited"]
 enable = true
 search = ["m=DELL P2417H", "s=CW6Y789D298B", "v=Dell Inc."]
 mode = "1920x1080@60Hz"
-position = "0,0"
-scale = 1.0
-transform = "normal"
-adaptive_sync = false
-exec = [
-  "sleep 5",
-  "swayws range --numeric 1 5 $SHIKANE_OUTPUT_NAME",
-  "swaybg -o $SHIKANE_OUTPUT_NAME -i /home/gary/Pictures/left.jpg -m fill &"
-]
-
-[[profile.output]]
-enable = true
-search = ["m=DELL P2417H", "s=CW6Y789D29GB", "v=Dell Inc."]
-mode = "1920x1080@60Hz"
 position = "1920,0"
 scale = 1.0
 transform = "normal"
@@ -56,6 +42,20 @@ exec = [
   "sleep 5",
   "swayws range --numeric 6 10 $SHIKANE_OUTPUT_NAME",
   "swaybg -o $SHIKANE_OUTPUT_NAME -i /home/gary/Pictures/right.jpg -m fill &"
+]
+
+[[profile.output]]
+enable = true
+search = ["m=DELL P2417H", "s=CW6Y789D29GB", "v=Dell Inc."]
+mode = "1920x1080@60Hz"
+position = "0,0"
+scale = 1.0
+transform = "normal"
+adaptive_sync = false
+exec = [
+  "sleep 5",
+  "swayws range --numeric 1 5 $SHIKANE_OUTPUT_NAME",
+  "swaybg -o $SHIKANE_OUTPUT_NAME -i /home/gary/Pictures/left.jpg -m fill &"
 ]
 
 [[profile]]
