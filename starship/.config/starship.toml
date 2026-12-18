@@ -76,7 +76,7 @@ modified = "!"
 staged = "+"
 untracked = "?"
 typechanged = "T"
-ignore_submodules = false
+ignore_submodules = true
 disabled = false
 use_git_executable = false
 

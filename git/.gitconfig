@@ -22,7 +22,7 @@
 [core]
     pager = delta
     excludesfile = /home/gary/.gitignore_global
-    fsmonitor = true
+    fsmonitor = false
     untrackedCache = true
 [merge]
     ff = no
